@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Transactions Page</h1>
+<p>This is a test to see if the page loads.</p>
+
+<form method="POST">
+    <h3>Add Transaction</h3>
+    <input type="date" name="date" required>
+    <select name="type" required>
+        <option value="Income">Income</option>
+        <option value="Expense">Expense</option>
+    </select>
+    <input type="text" name="category" placeholder="Category" required>
+    <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+    <input type="text" name="description" placeholder="Description">
+    <button type="submit">Add Transaction</button>
+</form>
+
+<h3>Your Transactions:</h3>
+{% if transactions %}
+    <ul>
+    {% for transaction in transactions %}
+        <li>{{ transaction.date }} - {{ transaction.type }} - ${{ transaction.amount }} - {{ transaction.category }}</li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No transactions yet.</p>
+{% endif %}
+
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+{% endblock %}
